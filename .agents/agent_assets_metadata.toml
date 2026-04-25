@@ -1,0 +1,38 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "Ky4Xmh7zodgS_ceJWGsIm"
+uri = "file://artifacts/green-narra/assets/images/icon.png"
+type = "image"
+title = "green narra app icon"
+
+[[generated]]
+id = "idsz1o6xiebedop7any26"
+uri = "file://artifacts/green-narra/assets/images/hero-campsite.png"
+type = "image"
+title = "campsite hero photo"
+
+[[generated]]
+id = "bzc0CS7Z_4dJcQWjpFbov"
+uri = "file://artifacts/green-narra/assets/images/tent-night.png"
+type = "image"
+title = "cozy tent at night"
+
+[[generated]]
+id = "VbtECl6xEWrnYPQJZJVjN"
+uri = "file://artifacts/green-narra/assets/images/canopy-deck.png"
+type = "image"
+title = "canopy deck morning"
+
+[[generated]]
+id = "r2D8Rnhl_Hy80jVZoR796"
+uri = "file://artifacts/green-narra/assets/images/bonfire.png"
+type = "image"
+title = "bonfire warm glow"
+
+[[generated]]
+id = "uhbyrsoT2FyMEXEwEPV05"
+uri = "file://artifacts/green-narra/assets/images/waterfall.png"
+type = "image"
+title = "forest waterfall"

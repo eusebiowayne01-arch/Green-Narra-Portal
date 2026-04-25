@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "Green Narra Campsite"
+version = "1.0.0"
+id = "artifacts/green-narra"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 26064
+
+[services.development]
+run = "pnpm --filter @workspace/green-narra run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/green-narra", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/green-narra", "run", "serve" ]
+
+[services.env]
+PORT = "26064"
+BASE_PATH = "/"
