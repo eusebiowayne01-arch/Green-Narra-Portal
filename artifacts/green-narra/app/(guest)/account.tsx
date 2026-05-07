@@ -17,6 +17,7 @@ import { Card } from "@/components/Card";
 import { Avatar } from "@/components/Avatar";
 import { IconCircle } from "@/components/IconCircle";
 import { useRole } from "@/contexts/RoleContext";
+import { useAuth } from "@/contexts/AuthContext";
 
 const MENU_ITEMS = [
   { id: "profile", icon: "user", title: "Profile", subtitle: "Personal information and contact details" },
@@ -26,11 +27,21 @@ const MENU_ITEMS = [
   { id: "about", icon: "info", title: "About", subtitle: "App version and about Green Narra" },
 ];
 
+function getInitials(name: string) {
+  return name
+    .split(" ")
+    .slice(0, 2)
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase();
+}
+
 export default function AccountScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { setRole } = useRole();
+  const { user, logout } = useAuth();
 
   const topPad = Platform.OS === "web" ? Math.max(insets.top, 67) : insets.top;
   const bottomPad = Platform.OS === "web" ? 110 : 100;
@@ -42,6 +53,16 @@ export default function AccountScreen() {
     setRole("admin");
     router.replace("/(admin)");
   };
+
+  const handleLogout = () => {
+    logout();
+    setRole("guest");
+    router.replace("/welcome");
+  };
+
+  const displayName = user?.fullName ?? "Guest";
+  const displayEmail = user?.email ?? "";
+  const initials = getInitials(displayName);
 
   return (
     <ScrollView
@@ -61,13 +82,13 @@ export default function AccountScreen() {
       </View>
 
       <Card style={styles.profileCard}>
-        <Avatar initials="JD" size={56} variant="leaf" />
+        <Avatar initials={initials} size={56} variant="leaf" />
         <View style={{ flex: 1, marginLeft: 14 }}>
           <Text style={[styles.profileName, { color: colors.foreground }]}>
-            Juan Dela Cruz
+            {displayName}
           </Text>
           <Text style={[styles.profileEmail, { color: colors.mutedForeground }]}>
-            juan.delacruz@email.com
+            {displayEmail}
           </Text>
           <View style={[styles.memberBadge, { backgroundColor: colors.secondary }]}>
             <Feather name="award" size={10} color={colors.brand.warmGold} />
@@ -108,9 +129,7 @@ export default function AccountScreen() {
       </View>
 
       <View style={[styles.dividerLabel, { borderTopColor: colors.border }]}>
-        <Text style={[styles.dividerText, { color: colors.mutedForeground }]}>
-          STAFF
-        </Text>
+        <Text style={[styles.dividerText, { color: colors.mutedForeground }]}>STAFF</Text>
       </View>
 
       <TouchableOpacity activeOpacity={0.85} onPress={switchToAdmin}>
@@ -137,11 +156,9 @@ export default function AccountScreen() {
         </Card>
       </TouchableOpacity>
 
-      <TouchableOpacity activeOpacity={0.85} style={styles.logoutBtn}>
+      <TouchableOpacity activeOpacity={0.85} onPress={handleLogout} style={styles.logoutBtn}>
         <Feather name="log-out" size={16} color={colors.destructive} />
-        <Text style={[styles.logoutText, { color: colors.destructive }]}>
-          Logout
-        </Text>
+        <Text style={[styles.logoutText, { color: colors.destructive }]}>Logout</Text>
       </TouchableOpacity>
     </ScrollView>
   );
@@ -155,26 +172,15 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     marginBottom: 20,
   },
-  headerTitle: {
-    fontSize: 24,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: -0.5,
-  },
+  headerTitle: { fontSize: 24, fontFamily: "Inter_700Bold", letterSpacing: -0.5 },
   profileCard: {
     flexDirection: "row",
     alignItems: "center",
     padding: 16,
     marginBottom: 20,
   },
-  profileName: {
-    fontSize: 18,
-    fontFamily: "Inter_700Bold",
-  },
-  profileEmail: {
-    fontSize: 12,
-    fontFamily: "Inter_400Regular",
-    marginTop: 2,
-  },
+  profileName: { fontSize: 18, fontFamily: "Inter_700Bold" },
+  profileEmail: { fontSize: 12, fontFamily: "Inter_400Regular", marginTop: 2 },
   memberBadge: {
     flexDirection: "row",
     alignItems: "center",
@@ -185,10 +191,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     alignSelf: "flex-start",
   },
-  memberText: {
-    fontSize: 10,
-    fontFamily: "Inter_600SemiBold",
-  },
+  memberText: { fontSize: 10, fontFamily: "Inter_600SemiBold" },
   menuRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -203,30 +206,16 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginRight: 12,
   },
-  menuTitle: {
-    fontSize: 14,
-    fontFamily: "Inter_600SemiBold",
-  },
-  menuSub: {
-    fontSize: 11,
-    fontFamily: "Inter_400Regular",
-    marginTop: 2,
-  },
+  menuTitle: { fontSize: 14, fontFamily: "Inter_600SemiBold" },
+  menuSub: { fontSize: 11, fontFamily: "Inter_400Regular", marginTop: 2 },
   dividerLabel: {
     paddingTop: 24,
     paddingBottom: 12,
     borderTopWidth: 1,
     marginTop: 16,
   },
-  dividerText: {
-    fontSize: 11,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: 1.5,
-  },
-  adminRow: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
+  dividerText: { fontSize: 11, fontFamily: "Inter_700Bold", letterSpacing: 1.5 },
+  adminRow: { flexDirection: "row", alignItems: "center" },
   logoutBtn: {
     flexDirection: "row",
     alignItems: "center",
@@ -235,8 +224,5 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     marginTop: 20,
   },
-  logoutText: {
-    fontSize: 14,
-    fontFamily: "Inter_600SemiBold",
-  },
+  logoutText: { fontSize: 14, fontFamily: "Inter_600SemiBold" },
 });

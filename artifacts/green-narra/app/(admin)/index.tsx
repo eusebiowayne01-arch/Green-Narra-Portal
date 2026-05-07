@@ -10,6 +10,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Feather } from "@expo/vector-icons";
 import Animated, { FadeInDown } from "react-native-reanimated";
+import { useRouter } from "expo-router";
 
 import { useColors } from "@/hooks/useColors";
 import { Card } from "@/components/Card";
@@ -23,9 +24,34 @@ import { ARRIVALS_TODAY } from "@/data/mockData";
 export default function AdminDashboard() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
 
   const topPad = Platform.OS === "web" ? Math.max(insets.top, 67) : insets.top;
   const bottomPad = Platform.OS === "web" ? 110 : 100;
+
+  const quickActions = [
+    {
+      icon: "maximize",
+      title: "Scan QR Code",
+      sub: "Verify guest ticket",
+      color: colors.primary,
+      onPress: () => router.push("/(admin)/checkin"),
+    },
+    {
+      icon: "inbox",
+      title: "New Inquiry",
+      sub: "Review booking requests",
+      color: colors.brand.warmGold,
+      onPress: () => router.push("/(admin)/management"),
+    },
+    {
+      icon: "calendar",
+      title: "Block Dates",
+      sub: "Manage master calendar",
+      color: colors.brand.terracotta,
+      onPress: () => router.push("/(admin)/management"),
+    },
+  ];
 
   return (
     <ScrollView
@@ -43,9 +69,7 @@ export default function AdminDashboard() {
             <Feather name="triangle" size={14} color={colors.primaryForeground} />
           </View>
           <View>
-            <Text style={[styles.brandText, { color: colors.foreground }]}>
-              GREEN NARRA
-            </Text>
+            <Text style={[styles.brandText, { color: colors.foreground }]}>GREEN NARRA</Text>
             <Text style={[styles.brandSub, { color: colors.mutedForeground }]}>
               ADMIN TERMINAL
             </Text>
@@ -53,9 +77,7 @@ export default function AdminDashboard() {
         </View>
         <View style={[styles.dateChip, { backgroundColor: colors.secondary }]}>
           <Feather name="calendar" size={12} color={colors.brand.cream} />
-          <Text style={[styles.dateChipText, { color: colors.brand.cream }]}>
-            Apr 24, 2026
-          </Text>
+          <Text style={[styles.dateChipText, { color: colors.brand.cream }]}>Apr 24, 2026</Text>
         </View>
       </View>
 
@@ -102,9 +124,7 @@ export default function AdminDashboard() {
             >
               <Avatar initials={g.initials} size={36} variant="moss" />
               <View style={{ flex: 1, marginLeft: 12 }}>
-                <Text style={[styles.guestName, { color: colors.foreground }]}>
-                  {g.name}
-                </Text>
+                <Text style={[styles.guestName, { color: colors.foreground }]}>{g.name}</Text>
                 <Text style={[styles.guestSpot, { color: colors.mutedForeground }]}>
                   {g.spotNumber} · {g.type}
                 </Text>
@@ -123,35 +143,25 @@ export default function AdminDashboard() {
       </Animated.View>
 
       <Animated.View entering={FadeInDown.delay(160).duration(400)}>
-        <Text style={[styles.sectionTitle, { color: colors.foreground, marginTop: 24, marginBottom: 12 }]}>
+        <Text
+          style={[styles.sectionTitle, { color: colors.foreground, marginTop: 24, marginBottom: 12 }]}
+        >
           Quick Actions
         </Text>
         <View style={styles.quickActions}>
-          {[
-            { icon: "maximize", title: "Scan QR Code", sub: "Verify guest ticket", color: colors.primary },
-            { icon: "inbox", title: "New Inquiry", sub: "Review booking requests", color: colors.brand.warmGold },
-            { icon: "calendar", title: "Block Dates", sub: "Manage master calendar", color: colors.brand.terracotta },
-          ].map((a) => (
+          {quickActions.map((a) => (
             <TouchableOpacity
               key={a.title}
               activeOpacity={0.85}
               style={{ flex: 1 }}
+              onPress={a.onPress}
             >
               <Card style={styles.quickAction}>
-                <View
-                  style={[
-                    styles.quickIcon,
-                    { backgroundColor: a.color + "26" },
-                  ]}
-                >
+                <View style={[styles.quickIcon, { backgroundColor: a.color + "26" }]}>
                   <Feather name={a.icon as any} size={18} color={a.color} />
                 </View>
-                <Text style={[styles.quickTitle, { color: colors.foreground }]}>
-                  {a.title}
-                </Text>
-                <Text style={[styles.quickSub, { color: colors.mutedForeground }]}>
-                  {a.sub}
-                </Text>
+                <Text style={[styles.quickTitle, { color: colors.foreground }]}>{a.title}</Text>
+                <Text style={[styles.quickSub, { color: colors.mutedForeground }]}>{a.sub}</Text>
               </Card>
             </TouchableOpacity>
           ))}
@@ -160,9 +170,7 @@ export default function AdminDashboard() {
 
       <Animated.View entering={FadeInDown.delay(240).duration(400)}>
         <View style={styles.sectionHeader}>
-          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>
-            Occupancy Map
-          </Text>
+          <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Occupancy Map</Text>
           <Pill label="Live" status="success" />
         </View>
         <Card>
@@ -181,11 +189,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: 20,
   },
-  brandLeft: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-  },
+  brandLeft: { flexDirection: "row", alignItems: "center", gap: 10 },
   logoMark: {
     width: 32,
     height: 32,
@@ -193,17 +197,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  brandText: {
-    fontSize: 11,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: 1.8,
-  },
-  brandSub: {
-    fontSize: 9,
-    fontFamily: "Inter_500Medium",
-    letterSpacing: 1.5,
-    marginTop: 2,
-  },
+  brandText: { fontSize: 11, fontFamily: "Inter_700Bold", letterSpacing: 1.8 },
+  brandSub: { fontSize: 9, fontFamily: "Inter_500Medium", letterSpacing: 1.5, marginTop: 2 },
   dateChip: {
     flexDirection: "row",
     alignItems: "center",
@@ -212,27 +207,11 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 10,
   },
-  dateChipText: {
-    fontSize: 11,
-    fontFamily: "Inter_600SemiBold",
-  },
-  headerRow: {
-    marginBottom: 20,
-  },
-  title: {
-    fontSize: 28,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: -0.8,
-  },
-  subtitle: {
-    fontSize: 13,
-    fontFamily: "Inter_400Regular",
-    marginTop: 4,
-  },
-  statsRow: {
-    flexDirection: "row",
-    gap: 10,
-  },
+  dateChipText: { fontSize: 11, fontFamily: "Inter_600SemiBold" },
+  headerRow: { marginBottom: 20 },
+  title: { fontSize: 28, fontFamily: "Inter_700Bold", letterSpacing: -0.8 },
+  subtitle: { fontSize: 13, fontFamily: "Inter_400Regular", marginTop: 4 },
+  statsRow: { flexDirection: "row", gap: 10 },
   sectionHeader: {
     flexDirection: "row",
     alignItems: "center",
@@ -240,47 +219,20 @@ const styles = StyleSheet.create({
     marginTop: 24,
     marginBottom: 12,
   },
-  sectionTitle: {
-    fontSize: 16,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: -0.3,
-  },
-  viewAll: {
-    fontSize: 12,
-    fontFamily: "Inter_600SemiBold",
-  },
+  sectionTitle: { fontSize: 16, fontFamily: "Inter_700Bold", letterSpacing: -0.3 },
+  viewAll: { fontSize: 12, fontFamily: "Inter_600SemiBold" },
   arrivalRow: {
     flexDirection: "row",
     alignItems: "center",
     paddingVertical: 12,
     paddingHorizontal: 14,
   },
-  guestName: {
-    fontSize: 14,
-    fontFamily: "Inter_600SemiBold",
-  },
-  guestSpot: {
-    fontSize: 11,
-    fontFamily: "Inter_500Medium",
-    marginTop: 2,
-  },
-  arrivalDate: {
-    fontSize: 12,
-    fontFamily: "Inter_600SemiBold",
-  },
-  departureDate: {
-    fontSize: 11,
-    fontFamily: "Inter_400Regular",
-    marginTop: 2,
-  },
-  quickActions: {
-    flexDirection: "row",
-    gap: 10,
-  },
-  quickAction: {
-    padding: 14,
-    gap: 10,
-  },
+  guestName: { fontSize: 14, fontFamily: "Inter_600SemiBold" },
+  guestSpot: { fontSize: 11, fontFamily: "Inter_500Medium", marginTop: 2 },
+  arrivalDate: { fontSize: 12, fontFamily: "Inter_600SemiBold" },
+  departureDate: { fontSize: 11, fontFamily: "Inter_400Regular", marginTop: 2 },
+  quickActions: { flexDirection: "row", gap: 10 },
+  quickAction: { padding: 14, gap: 10 },
   quickIcon: {
     width: 38,
     height: 38,
@@ -288,13 +240,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  quickTitle: {
-    fontSize: 13,
-    fontFamily: "Inter_600SemiBold",
-  },
-  quickSub: {
-    fontSize: 10,
-    fontFamily: "Inter_400Regular",
-    lineHeight: 14,
-  },
+  quickTitle: { fontSize: 13, fontFamily: "Inter_600SemiBold" },
+  quickSub: { fontSize: 10, fontFamily: "Inter_400Regular", lineHeight: 14 },
 });

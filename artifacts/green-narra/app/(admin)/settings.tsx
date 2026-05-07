@@ -21,6 +21,7 @@ import { Avatar } from "@/components/Avatar";
 import { IconCircle } from "@/components/IconCircle";
 import { STAFF, SPOT_PRICES, formatCurrency } from "@/data/mockData";
 import { useRole } from "@/contexts/RoleContext";
+import { useAuth } from "@/contexts/AuthContext";
 
 const TABS = ["Staff Roles", "Price Editor"];
 
@@ -29,6 +30,7 @@ export default function AdminSettings() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { setRole } = useRole();
+  const { logout } = useAuth();
   const [tab, setTab] = useState("Staff Roles");
   const [prices, setPrices] = useState({
     regular: SPOT_PRICES.regular,
@@ -45,6 +47,12 @@ export default function AdminSettings() {
     }
     setRole("guest");
     router.replace("/(guest)");
+  };
+
+  const handleLogout = () => {
+    logout();
+    setRole("guest");
+    router.replace("/welcome");
   };
 
   const adjustPrice = (key: keyof typeof prices, delta: number) => {
@@ -78,10 +86,7 @@ export default function AdminSettings() {
             </View>
 
             {STAFF.map((s, i) => (
-              <Animated.View
-                key={s.id}
-                entering={FadeInDown.delay(i * 60).duration(400)}
-              >
+              <Animated.View key={s.id} entering={FadeInDown.delay(i * 60).duration(400)}>
                 <View
                   style={[
                     styles.staffRow,
@@ -98,10 +103,7 @@ export default function AdminSettings() {
                       variant={s.role === "Owner" ? "leaf" : "moss"}
                     />
                     <Text
-                      style={[
-                        styles.staffName,
-                        { color: colors.foreground, marginLeft: 10 },
-                      ]}
+                      style={[styles.staffName, { color: colors.foreground, marginLeft: 10 }]}
                       numberOfLines={1}
                     >
                       {s.name}
@@ -127,18 +129,16 @@ export default function AdminSettings() {
                   >
                     {s.access === "Full Access" ? "Full" : "Limited"}
                   </Text>
-                  <View style={styles.cellActions}>
+                  <TouchableOpacity style={styles.cellActions}>
                     <Feather name="edit-2" size={14} color={colors.mutedForeground} />
-                  </View>
+                  </TouchableOpacity>
                 </View>
               </Animated.View>
             ))}
 
             <TouchableOpacity activeOpacity={0.85} style={styles.addStaffBtn}>
               <Feather name="plus-circle" size={16} color={colors.primary} />
-              <Text style={[styles.addStaffText, { color: colors.primary }]}>
-                Add Staff
-              </Text>
+              <Text style={[styles.addStaffText, { color: colors.primary }]}>Add Staff</Text>
             </TouchableOpacity>
           </>
         )}
@@ -215,11 +215,9 @@ export default function AdminSettings() {
           </Card>
         </TouchableOpacity>
 
-        <TouchableOpacity activeOpacity={0.85} style={styles.logoutBtn}>
+        <TouchableOpacity activeOpacity={0.85} onPress={handleLogout} style={styles.logoutBtn}>
           <Feather name="log-out" size={16} color={colors.destructive} />
-          <Text style={[styles.logoutText, { color: colors.destructive }]}>
-            Logout
-          </Text>
+          <Text style={[styles.logoutText, { color: colors.destructive }]}>Logout</Text>
         </TouchableOpacity>
       </ScrollView>
     </View>
@@ -234,24 +232,9 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     alignItems: "center",
   },
-  thStaff: {
-    flex: 2.2,
-    fontSize: 10,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: 0.6,
-  },
-  thRole: {
-    flex: 1.2,
-    fontSize: 10,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: 0.6,
-  },
-  thAccess: {
-    flex: 1,
-    fontSize: 10,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: 0.6,
-  },
+  thStaff: { flex: 2.2, fontSize: 10, fontFamily: "Inter_700Bold", letterSpacing: 0.6 },
+  thRole: { flex: 1.2, fontSize: 10, fontFamily: "Inter_700Bold", letterSpacing: 0.6 },
+  thAccess: { flex: 1, fontSize: 10, fontFamily: "Inter_700Bold", letterSpacing: 0.6 },
   thActions: {
     width: 30,
     fontSize: 10,
@@ -259,35 +242,12 @@ const styles = StyleSheet.create({
     letterSpacing: 0.6,
     textAlign: "right",
   },
-  staffRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    paddingVertical: 12,
-  },
-  staffLeft: {
-    flex: 2.2,
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  staffName: {
-    fontSize: 13,
-    fontFamily: "Inter_600SemiBold",
-    flexShrink: 1,
-  },
-  cellRole: {
-    flex: 1.2,
-    fontSize: 12,
-    fontFamily: "Inter_500Medium",
-  },
-  cellAccess: {
-    flex: 1,
-    fontSize: 12,
-    fontFamily: "Inter_600SemiBold",
-  },
-  cellActions: {
-    width: 30,
-    alignItems: "flex-end",
-  },
+  staffRow: { flexDirection: "row", alignItems: "center", paddingVertical: 12 },
+  staffLeft: { flex: 2.2, flexDirection: "row", alignItems: "center" },
+  staffName: { fontSize: 13, fontFamily: "Inter_600SemiBold", flexShrink: 1 },
+  cellRole: { flex: 1.2, fontSize: 12, fontFamily: "Inter_500Medium" },
+  cellAccess: { flex: 1, fontSize: 12, fontFamily: "Inter_600SemiBold" },
+  cellActions: { width: 30, alignItems: "flex-end" },
   addStaffBtn: {
     flexDirection: "row",
     alignItems: "center",
@@ -296,33 +256,12 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     marginTop: 8,
   },
-  addStaffText: {
-    fontSize: 13,
-    fontFamily: "Inter_600SemiBold",
-  },
-  helperText: {
-    fontSize: 12,
-    fontFamily: "Inter_400Regular",
-    marginBottom: 12,
-  },
-  priceRow: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
-  priceLabel: {
-    fontSize: 14,
-    fontFamily: "Inter_600SemiBold",
-  },
-  priceDesc: {
-    fontSize: 11,
-    fontFamily: "Inter_400Regular",
-    marginTop: 2,
-  },
-  priceStepper: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-  },
+  addStaffText: { fontSize: 13, fontFamily: "Inter_600SemiBold" },
+  helperText: { fontSize: 12, fontFamily: "Inter_400Regular", marginBottom: 12 },
+  priceRow: { flexDirection: "row", alignItems: "center" },
+  priceLabel: { fontSize: 14, fontFamily: "Inter_600SemiBold" },
+  priceDesc: { fontSize: 11, fontFamily: "Inter_400Regular", marginTop: 2 },
+  priceStepper: { flexDirection: "row", alignItems: "center", gap: 10 },
   stepBtn: {
     width: 30,
     height: 30,
@@ -331,16 +270,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  priceValue: {
-    fontSize: 14,
-    fontFamily: "Inter_700Bold",
-    minWidth: 70,
-    textAlign: "center",
-  },
-  switchRow: {
-    flexDirection: "row",
-    alignItems: "center",
-  },
+  priceValue: { fontSize: 14, fontFamily: "Inter_700Bold", minWidth: 70, textAlign: "center" },
+  switchRow: { flexDirection: "row", alignItems: "center" },
   switchIcon: {
     width: 36,
     height: 36,
@@ -349,15 +280,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginRight: 12,
   },
-  switchTitle: {
-    fontSize: 14,
-    fontFamily: "Inter_600SemiBold",
-  },
-  switchSub: {
-    fontSize: 11,
-    fontFamily: "Inter_400Regular",
-    marginTop: 2,
-  },
+  switchTitle: { fontSize: 14, fontFamily: "Inter_600SemiBold" },
+  switchSub: { fontSize: 11, fontFamily: "Inter_400Regular", marginTop: 2 },
   logoutBtn: {
     flexDirection: "row",
     alignItems: "center",
@@ -366,8 +290,5 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     marginTop: 12,
   },
-  logoutText: {
-    fontSize: 14,
-    fontFamily: "Inter_600SemiBold",
-  },
+  logoutText: { fontSize: 14, fontFamily: "Inter_600SemiBold" },
 });

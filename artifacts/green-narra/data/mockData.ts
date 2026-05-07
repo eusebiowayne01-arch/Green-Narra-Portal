@@ -28,7 +28,7 @@ export const SPOT_PRICES = {
 export const PROMOTIONS = [
   {
     id: "p1",
-    title: "Early Bird Promo",
+    title: "Advance Booking Deal",
     discount: "15% OFF",
     description: "Book 30 days in advance",
     image: HERO_IMAGE,
@@ -46,6 +46,29 @@ export const PROMOTIONS = [
     discount: "20% OFF",
     description: "Mon to Thu stays",
     image: WATERFALL_IMAGE,
+  },
+];
+
+export const NATURE_QUOTES = [
+  {
+    id: "q1",
+    text: "The mountains are calling and I must go.",
+    author: "John Muir",
+  },
+  {
+    id: "q2",
+    text: "In every walk with nature, one receives far more than he seeks.",
+    author: "John Muir",
+  },
+  {
+    id: "q3",
+    text: "Not all those who wander are lost.",
+    author: "J.R.R. Tolkien",
+  },
+  {
+    id: "q4",
+    text: "Adopt the pace of nature: her secret is patience.",
+    author: "Ralph Waldo Emerson",
   },
 ];
 

@@ -1,0 +1,47 @@
+To turn this into a high-quality prompt for Replit Agent (or a similar LLM coding assistant), we need to translate your vision into a structured technical requirement.
+
+Here is an improved, comprehensive prompt you can copy and paste:
+Refined Project Prompt
+
+Objective: Complete the full-stack development of the "Green Narra" Campsite Management App. Build a functional, multi-user interface with a terminal-style aesthetic, ensuring all navigation paths and backend logic for authentication are fully implemented.
+1. Authentication System & Entry Point
+
+    Welcome Screen: The app must launch to a centralized "Terminal" entry point.
+
+    Registration: Create a functional form collecting: Full Name, Email, Contact Number, and Password. Store these in a structured database (e.g., Replit DB or SQLite).
+
+    Login: Users should be able to authenticate using either their Email or Contact Number combined with their Password.
+
+2. Role-Based Access Control (RBAC)
+
+Implement logic to redirect users based on their account type:
+
+    Admin Dashboard: A high-level interface for campsite management, user logs, and system settings.
+
+    Guest Dashboard: A user-centric view for bookings, profile management, and campsite exploration.
+
+3. Enhanced Landing Page (Logged-In State)
+
+Revamp the "Why Green Narra" section to be more dynamic and engaging. Replace static quotes with:
+
+    Best Reviews: A scrolling or grid-based section featuring top-rated guest feedback.
+
+    Best Spots: A gallery or list showcasing featured areas of the campsite.
+
+    Inspirational Quotes: Curated, high-quality quotes about nature and camping.
+
+    Promotions: Remove the "Early Bird" text. Create a dedicated, clickable Promotion Area that redirects the user to a "Special Offers" page or a booking modal.
+
+4. UI/UX & Functional Integrity
+
+    Clickable Elements: Every button, link, and navigation item must be functional. There should be no "dead ends" or placeholders.
+
+    Navigation: Ensure a persistent navigation bar or sidebar for logged-in users to move between the dashboard, booking, and account settings.
+
+    Aesthetics: Maintain a cohesive design that reflects a campsite/nature theme while keeping the "Terminal" feel for the login/registration transitions.
+
+5. Technical Execution
+
+    Continue the existing project architecture to complete all remaining phases.
+
+    Ensure state management handles the transition from the "Welcome Screen" to the specific user dashboards seamlessly.
