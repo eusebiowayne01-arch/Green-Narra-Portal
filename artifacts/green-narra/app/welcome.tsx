@@ -69,7 +69,7 @@ export default function WelcomeScreen() {
             opacity: fadeAnim,
             transform: [{ translateY: slideAnim }],
             paddingTop: insets.top + (Platform.OS === "web" ? 80 : 60),
-            paddingBottom: insets.bottom + 44,
+            paddingBottom: insets.bottom + 32,
           },
         ]}
       >
@@ -119,8 +119,21 @@ export default function WelcomeScreen() {
           </TouchableOpacity>
         </View>
 
+        <View style={styles.footer}>
+          <Text style={[styles.tosText, { color: colors.mutedForeground }]}>
+            By continuing, you agree to our{" "}
+          </Text>
+          <TouchableOpacity onPress={() => router.push("/legal")}>
+            <Text style={[styles.tosLink, { color: colors.primary }]}>Terms of Service</Text>
+          </TouchableOpacity>
+          <Text style={[styles.tosText, { color: colors.mutedForeground }]}> and </Text>
+          <TouchableOpacity onPress={() => router.push({ pathname: "/legal", params: { tab: "privacy" } })}>
+            <Text style={[styles.tosLink, { color: colors.primary }]}>Privacy Policy</Text>
+          </TouchableOpacity>
+        </View>
+
         <Text style={[styles.version, { color: colors.mutedForeground }]}>
-          Green Narra Campsite · v1.0
+          Green Narra Campsite Terminal · v1.0
         </Text>
       </Animated.View>
     </ImageBackground>
@@ -134,10 +147,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 32,
     justifyContent: "space-between",
   },
-  logoSection: {
-    alignItems: "center",
-    gap: 10,
-  },
+  logoSection: { alignItems: "center", gap: 10 },
   logoRing: {
     width: 90,
     height: 90,
@@ -154,17 +164,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  brand: {
-    fontSize: 28,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: 6,
-  },
-  brandSub: {
-    fontSize: 11,
-    fontFamily: "Inter_600SemiBold",
-    letterSpacing: 3.5,
-    marginTop: -2,
-  },
+  brand: { fontSize: 28, fontFamily: "Inter_700Bold", letterSpacing: 6 },
+  brandSub: { fontSize: 11, fontFamily: "Inter_600SemiBold", letterSpacing: 3.5, marginTop: -2 },
   prompt: {
     flexDirection: "row",
     alignItems: "center",
@@ -176,36 +177,13 @@ const styles = StyleSheet.create({
     alignSelf: "stretch",
     gap: 6,
   },
-  promptSymbol: {
-    fontSize: 14,
-    fontFamily: "Inter_700Bold",
-  },
-  promptText: {
-    fontSize: 13,
-    fontFamily: "Inter_400Regular",
-    flex: 1,
-  },
-  cursor: {
-    fontSize: 16,
-    fontFamily: "Inter_700Bold",
-  },
-  divider: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-  },
-  dividerText: {
-    fontSize: 10,
-    fontFamily: "Inter_700Bold",
-    letterSpacing: 2,
-  },
-  buttons: {
-    gap: 14,
-  },
+  promptSymbol: { fontSize: 14, fontFamily: "Inter_700Bold" },
+  promptText: { fontSize: 13, fontFamily: "Inter_400Regular", flex: 1 },
+  cursor: { fontSize: 16, fontFamily: "Inter_700Bold" },
+  divider: { flexDirection: "row", alignItems: "center", gap: 12 },
+  dividerLine: { flex: 1, height: 1 },
+  dividerText: { fontSize: 10, fontFamily: "Inter_700Bold", letterSpacing: 2 },
+  buttons: { gap: 14 },
   loginBtn: {
     flexDirection: "row",
     alignItems: "center",
@@ -214,10 +192,7 @@ const styles = StyleSheet.create({
     paddingVertical: 17,
     borderRadius: 14,
   },
-  loginBtnText: {
-    fontSize: 16,
-    fontFamily: "Inter_700Bold",
-  },
+  loginBtnText: { fontSize: 16, fontFamily: "Inter_700Bold" },
   registerBtn: {
     flexDirection: "row",
     alignItems: "center",
@@ -227,13 +202,15 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1.5,
   },
-  registerBtnText: {
-    fontSize: 16,
-    fontFamily: "Inter_700Bold",
+  registerBtnText: { fontSize: 16, fontFamily: "Inter_700Bold" },
+  footer: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 0,
   },
-  version: {
-    textAlign: "center",
-    fontSize: 11,
-    fontFamily: "Inter_400Regular",
-  },
+  tosText: { fontSize: 11, fontFamily: "Inter_400Regular" },
+  tosLink: { fontSize: 11, fontFamily: "Inter_600SemiBold" },
+  version: { textAlign: "center", fontSize: 11, fontFamily: "Inter_400Regular" },
 });

@@ -29,6 +29,7 @@ function RootLayoutNav() {
       <Stack.Screen name="welcome" />
       <Stack.Screen name="login" />
       <Stack.Screen name="register" />
+      <Stack.Screen name="legal" />
       <Stack.Screen name="(guest)" />
       <Stack.Screen name="(admin)" />
     </Stack>

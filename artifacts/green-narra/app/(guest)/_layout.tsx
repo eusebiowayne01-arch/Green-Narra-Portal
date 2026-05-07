@@ -5,7 +5,7 @@ import { Icon, Label, NativeTabs } from "expo-router/unstable-native-tabs";
 import { SymbolView } from "expo-symbols";
 import { Feather } from "@expo/vector-icons";
 import React from "react";
-import { Platform, StyleSheet, View, useColorScheme } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 
 import { useColors } from "@/hooks/useColors";
 
@@ -38,7 +38,6 @@ function NativeTabLayout() {
 
 function ClassicTabLayout() {
   const colors = useColors();
-  const colorScheme = useColorScheme();
   const isIOS = Platform.OS === "ios";
   const isWeb = Platform.OS === "web";
 
@@ -48,10 +47,7 @@ function ClassicTabLayout() {
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.mutedForeground,
         headerShown: false,
-        tabBarLabelStyle: {
-          fontFamily: "Inter_600SemiBold",
-          fontSize: 10,
-        },
+        tabBarLabelStyle: { fontFamily: "Inter_600SemiBold", fontSize: 10 },
         tabBarStyle: {
           position: "absolute",
           backgroundColor: isIOS ? "transparent" : colors.card,
@@ -98,11 +94,7 @@ function ClassicTabLayout() {
           title: "Trips",
           tabBarIcon: ({ color, focused }) =>
             isIOS ? (
-              <SymbolView
-                name={focused ? "ticket.fill" : "ticket"}
-                tintColor={color}
-                size={24}
-              />
+              <SymbolView name={focused ? "ticket.fill" : "ticket"} tintColor={color} size={24} />
             ) : (
               <Feather name="bookmark" size={22} color={color} />
             ),
@@ -137,6 +129,11 @@ function ClassicTabLayout() {
         }}
       />
       <Tabs.Screen name="offers" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="profile" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="vehicle" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="security" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="support" options={{ tabBarButton: () => null }} />
+      <Tabs.Screen name="about" options={{ tabBarButton: () => null }} />
     </Tabs>
   );
 }

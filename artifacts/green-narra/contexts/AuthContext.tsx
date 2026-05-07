@@ -19,6 +19,7 @@ interface AuthContextType {
   login: (emailOrContact: string, password: string) => Promise<{ success: boolean; user?: User; error?: string }>;
   register: (fullName: string, email: string, contact: string, password: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
+  updateProfile: (updates: { fullName?: string; email?: string; contact?: string }) => Promise<void>;
 }
 
 const USERS_KEY = "@green-narra/users";
@@ -117,8 +118,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     AsyncStorage.removeItem(SESSION_KEY);
   };
 
+  const updateProfile = async (updates: { fullName?: string; email?: string; contact?: string }) => {
+    if (!user) return;
+    const users = await getUsers();
+    const idx = users.findIndex((u) => u.id === user.id);
+    if (idx === -1) return;
+    users[idx] = { ...users[idx], ...updates };
+    await AsyncStorage.setItem(USERS_KEY, JSON.stringify(users));
+    const { password: _, ...sessionUser } = users[idx];
+    setUser(sessionUser);
+    await AsyncStorage.setItem(SESSION_KEY, JSON.stringify(sessionUser));
+  };
+
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, isLoading, login, register, logout, updateProfile }}>
       {children}
     </AuthContext.Provider>
   );

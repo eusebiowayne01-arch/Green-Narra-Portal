@@ -28,6 +28,7 @@ export default function RegisterScreen() {
   const [contact, setContact] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [agreedToTos, setAgreedToTos] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -50,6 +51,10 @@ export default function RegisterScreen() {
       setError("Password must be at least 6 characters.");
       return;
     }
+    if (!agreedToTos) {
+      setError("Please agree to the Terms of Service and Privacy Policy to continue.");
+      return;
+    }
     setError("");
     setLoading(true);
     try {
@@ -68,11 +73,7 @@ export default function RegisterScreen() {
   return (
     <ScrollView
       style={[styles.root, { backgroundColor: colors.background }]}
-      contentContainerStyle={{
-        paddingTop: topPad + 20,
-        paddingHorizontal: 24,
-        paddingBottom: 60,
-      }}
+      contentContainerStyle={{ paddingTop: topPad + 20, paddingHorizontal: 24, paddingBottom: 60 }}
       keyboardShouldPersistTaps="handled"
     >
       <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
@@ -91,48 +92,14 @@ export default function RegisterScreen() {
 
       <Animated.View entering={FadeInDown.delay(100).duration(500)} style={styles.form}>
         {[
-          {
-            label: "FULL NAME",
-            value: fullName,
-            onChange: setFullName,
-            placeholder: "Juan Dela Cruz",
-            icon: "user",
-            keyboard: "default" as const,
-            caps: "words" as const,
-          },
-          {
-            label: "EMAIL ADDRESS",
-            value: email,
-            onChange: setEmail,
-            placeholder: "juan@example.com",
-            icon: "mail",
-            keyboard: "email-address" as const,
-            caps: "none" as const,
-          },
-          {
-            label: "CONTACT NUMBER",
-            value: contact,
-            onChange: setContact,
-            placeholder: "09XXXXXXXXX",
-            icon: "phone",
-            keyboard: "phone-pad" as const,
-            caps: "none" as const,
-          },
+          { label: "FULL NAME", value: fullName, onChange: setFullName, placeholder: "Juan Dela Cruz", icon: "user", keyboard: "default" as const, caps: "words" as const },
+          { label: "EMAIL ADDRESS", value: email, onChange: setEmail, placeholder: "juan@example.com", icon: "mail", keyboard: "email-address" as const, caps: "none" as const },
+          { label: "CONTACT NUMBER", value: contact, onChange: setContact, placeholder: "09XXXXXXXXX", icon: "phone", keyboard: "phone-pad" as const, caps: "none" as const },
         ].map((f) => (
           <View key={f.label} style={styles.fieldGroup}>
             <Text style={[styles.label, { color: colors.mutedForeground }]}>{f.label}</Text>
-            <View
-              style={[
-                styles.inputWrap,
-                { backgroundColor: colors.card, borderColor: colors.border },
-              ]}
-            >
-              <Feather
-                name={f.icon as any}
-                size={16}
-                color={colors.mutedForeground}
-                style={styles.inputIcon}
-              />
+            <View style={[styles.inputWrap, { backgroundColor: colors.card, borderColor: colors.border }]}>
+              <Feather name={f.icon as any} size={16} color={colors.mutedForeground} style={styles.inputIcon} />
               <TextInput
                 value={f.value}
                 onChangeText={f.onChange}
@@ -148,12 +115,7 @@ export default function RegisterScreen() {
 
         <View style={styles.fieldGroup}>
           <Text style={[styles.label, { color: colors.mutedForeground }]}>PASSWORD</Text>
-          <View
-            style={[
-              styles.inputWrap,
-              { backgroundColor: colors.card, borderColor: colors.border },
-            ]}
-          >
+          <View style={[styles.inputWrap, { backgroundColor: colors.card, borderColor: colors.border }]}>
             <Feather name="lock" size={16} color={colors.mutedForeground} style={styles.inputIcon} />
             <TextInput
               value={password}
@@ -163,29 +125,49 @@ export default function RegisterScreen() {
               secureTextEntry={!showPassword}
               style={[styles.input, { color: colors.foreground, flex: 1 }]}
             />
-            <TouchableOpacity
-              onPress={() => setShowPassword(!showPassword)}
-              style={styles.eyeBtn}
-            >
-              <Feather
-                name={showPassword ? "eye-off" : "eye"}
-                size={16}
-                color={colors.mutedForeground}
-              />
+            <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={styles.eyeBtn}>
+              <Feather name={showPassword ? "eye-off" : "eye"} size={16} color={colors.mutedForeground} />
             </TouchableOpacity>
           </View>
         </View>
 
-        {error ? (
+        {/* Terms checkbox */}
+        <TouchableOpacity
+          activeOpacity={0.85}
+          onPress={() => setAgreedToTos(!agreedToTos)}
+          style={styles.tosRow}
+        >
           <View
             style={[
-              styles.errorBox,
+              styles.checkbox,
               {
-                backgroundColor: colors.destructive + "18",
-                borderColor: colors.destructive + "50",
+                backgroundColor: agreedToTos ? colors.primary : colors.card,
+                borderColor: agreedToTos ? colors.primary : colors.border,
               },
             ]}
           >
+            {agreedToTos && <Feather name="check" size={12} color={colors.primaryForeground} />}
+          </View>
+          <Text style={[styles.tosText, { color: colors.mutedForeground }]}>
+            I agree to the{" "}
+            <Text
+              style={[styles.tosLink, { color: colors.primary }]}
+              onPress={() => router.push("/legal")}
+            >
+              Terms of Service
+            </Text>
+            {" "}and{" "}
+            <Text
+              style={[styles.tosLink, { color: colors.primary }]}
+              onPress={() => router.push({ pathname: "/legal", params: { tab: "privacy" } })}
+            >
+              Privacy Policy
+            </Text>
+          </Text>
+        </TouchableOpacity>
+
+        {error ? (
+          <View style={[styles.errorBox, { backgroundColor: colors.destructive + "18", borderColor: colors.destructive + "50" }]}>
             <Feather name="alert-circle" size={14} color={colors.destructive} />
             <Text style={[styles.errorText, { color: colors.destructive }]}>{error}</Text>
           </View>
@@ -195,10 +177,7 @@ export default function RegisterScreen() {
           activeOpacity={0.85}
           onPress={handleRegister}
           disabled={loading}
-          style={[
-            styles.submitBtn,
-            { backgroundColor: colors.primary, opacity: loading ? 0.7 : 1 },
-          ]}
+          style={[styles.submitBtn, { backgroundColor: colors.primary, opacity: loading ? 0.7 : 1 }]}
         >
           <Text style={[styles.submitText, { color: colors.primaryForeground }]}>
             {loading ? "Creating account..." : "Create Account"}
@@ -222,52 +201,25 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   backBtn: { marginBottom: 24, padding: 4, alignSelf: "flex-start" },
   header: { marginBottom: 32, gap: 10 },
-  logoMark: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: 4,
-  },
+  logoMark: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", marginBottom: 4 },
   title: { fontSize: 28, fontFamily: "Inter_700Bold", letterSpacing: -0.5 },
   subtitle: { fontSize: 14, fontFamily: "Inter_400Regular" },
   form: { gap: 20 },
   fieldGroup: { gap: 8 },
   label: { fontSize: 10, fontFamily: "Inter_700Bold", letterSpacing: 1 },
-  inputWrap: {
-    flexDirection: "row",
-    alignItems: "center",
-    borderRadius: 12,
-    borderWidth: 1,
-    paddingHorizontal: 14,
-    height: 52,
-  },
+  inputWrap: { flexDirection: "row", alignItems: "center", borderRadius: 12, borderWidth: 1, paddingHorizontal: 14, height: 52 },
   inputIcon: { marginRight: 10 },
   input: { flex: 1, fontSize: 14, fontFamily: "Inter_500Medium" },
   eyeBtn: { padding: 4 },
-  errorBox: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 8,
-    padding: 12,
-    borderRadius: 10,
-    borderWidth: 1,
-  },
+  tosRow: { flexDirection: "row", alignItems: "flex-start", gap: 12 },
+  checkbox: { width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: 1 },
+  tosText: { flex: 1, fontSize: 13, fontFamily: "Inter_400Regular", lineHeight: 21 },
+  tosLink: { fontSize: 13, fontFamily: "Inter_600SemiBold" },
+  errorBox: { flexDirection: "row", alignItems: "flex-start", gap: 8, padding: 12, borderRadius: 10, borderWidth: 1 },
   errorText: { fontSize: 12, fontFamily: "Inter_500Medium", flex: 1 },
-  submitBtn: {
-    paddingVertical: 16,
-    borderRadius: 14,
-    alignItems: "center",
-    marginTop: 4,
-  },
+  submitBtn: { paddingVertical: 16, borderRadius: 14, alignItems: "center", marginTop: 4 },
   submitText: { fontSize: 16, fontFamily: "Inter_700Bold" },
-  footer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    marginTop: 40,
-  },
+  footer: { flexDirection: "row", justifyContent: "center", alignItems: "center", marginTop: 40 },
   footerText: { fontSize: 14, fontFamily: "Inter_400Regular" },
   footerLink: { fontSize: 14, fontFamily: "Inter_600SemiBold" },
 });

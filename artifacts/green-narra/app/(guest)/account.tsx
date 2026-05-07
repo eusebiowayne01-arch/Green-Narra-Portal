@@ -20,11 +20,41 @@ import { useRole } from "@/contexts/RoleContext";
 import { useAuth } from "@/contexts/AuthContext";
 
 const MENU_ITEMS = [
-  { id: "profile", icon: "user", title: "Profile", subtitle: "Personal information and contact details" },
-  { id: "vehicle", icon: "truck", title: "Vehicle Information", subtitle: "Add or update your vehicle details" },
-  { id: "security", icon: "shield", title: "Security", subtitle: "Password, OTP and login settings" },
-  { id: "support", icon: "help-circle", title: "Support", subtitle: "FAQs and get help" },
-  { id: "about", icon: "info", title: "About", subtitle: "App version and about Green Narra" },
+  {
+    id: "profile",
+    icon: "user",
+    title: "Profile",
+    subtitle: "Personal information and contact details",
+    route: "/(guest)/profile",
+  },
+  {
+    id: "vehicle",
+    icon: "truck",
+    title: "Vehicle Information",
+    subtitle: "Add or update your vehicle details",
+    route: "/(guest)/vehicle",
+  },
+  {
+    id: "security",
+    icon: "shield",
+    title: "Security",
+    subtitle: "Password and login settings",
+    route: "/(guest)/security",
+  },
+  {
+    id: "support",
+    icon: "help-circle",
+    title: "Support",
+    subtitle: "FAQs and get help",
+    route: "/(guest)/support",
+  },
+  {
+    id: "about",
+    icon: "info",
+    title: "About",
+    subtitle: "Campsite info, amenities, and legal",
+    route: "/(guest)/about",
+  },
 ];
 
 function getInitials(name: string) {
@@ -97,6 +127,13 @@ export default function AccountScreen() {
             </Text>
           </View>
         </View>
+        <TouchableOpacity
+          activeOpacity={0.75}
+          onPress={() => router.push("/(guest)/profile")}
+          style={[styles.editBtn, { borderColor: colors.border }]}
+        >
+          <Feather name="edit-2" size={14} color={colors.primary} />
+        </TouchableOpacity>
       </Card>
 
       <View style={{ marginTop: 8 }}>
@@ -104,6 +141,7 @@ export default function AccountScreen() {
           <TouchableOpacity
             key={item.id}
             activeOpacity={0.85}
+            onPress={() => router.push(item.route as any)}
             style={[
               styles.menuRow,
               i !== MENU_ITEMS.length - 1 && {
@@ -192,6 +230,7 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
   },
   memberText: { fontSize: 10, fontFamily: "Inter_600SemiBold" },
+  editBtn: { width: 34, height: 34, borderRadius: 10, borderWidth: 1, alignItems: "center", justifyContent: "center" },
   menuRow: {
     flexDirection: "row",
     alignItems: "center",
